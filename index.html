@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downtown Student Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f6f8fb;
+      color: #2c2c2c;
+    }
+    header {
+      background: linear-gradient(135deg,#981E32,#ffc6d9);
+      padding: 20px;
+      text-align: center;
+      color: white;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: white;
+      padding: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #981E32;
+      font-weight: 600;
+    }
+    .container { padding: 40px; }
+    .section-title { text-align: center; font-size: 24px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px; }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .btn {
+      background: #981E32;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+    footer { text-align: center; padding: 20px; background: #981E32; margin-top: 40px; }
+
+    /* Social Icons and Bus Image */
+    #social-media, #bus-schedule {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      gap: 15px;
+    }
+    .social-icon, .bus-icon {
+      width: 50px;
+      height: auto;
+      border-radius: 12px;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .bus-icon { width: 300px; border-radius: 15px; } /* Bigger and rounded */
+    .social-icon:hover, .bus-icon:hover { transform: scale(1.1); }
+
+    /* Focus outline for accessibility */
+    a:focus, button:focus {
+      outline: 3px solid #C13584;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>Downtown Student Hub</header>
+
+<nav>
+  <a href="#events">Events</a>
+  <a href="#spaces">Study Spaces</a>
+  <a href="#map-section">Map</a>
+  <a href="#bus-schedule">Transit</a>
+  <a href="#reserve">Reserve</a>
+</nav>
+
+<!-- Events Section -->
+<div class="container" id="events">
+  <div class="section-title">Upcoming Downtown Events</div>
+  <div class="grid">
+    <div class="card">
+      <h3>Winter Market</h3>
+      <p><b>Date:</b> Saturdays Feb–Mar<br><b>Location:</b> Downtown Plaza</p>
+      <button class="btn" aria-label="Add Winter Market to your calendar">Add to Calendar</button>
+    </div>
+    <div class="card">
+      <h3>Downtown ArtWalk</h3>
+      <p><b>Date:</b> ??? <br><b>Location:</b> Main Street</p>
+      <button class="btn" aria-label="Add Downtown ArtWalk to your calendar">Add to Calendar</button>
+    </div>
+    <div class="card">
+      <h3>Trivia Night At Rico's Pub</h3>
+      <p><b>Date:</b> weekly on Tuesdays<br><b>Location:</b> 200 E Main St.</p>
+      <button class="btn" aria-label="Add Trivia Night to your calendar">Add to Calendar</button>
+    </div>
+    <div class="card">
+      <h3>Music on Main</h3>
+      <p><b>Date:</b> Starting May<br><b>Location:</b> Main Street</p>
+      <button class="btn" aria-label="Add Music on Main to your calendar">Add to Calendar</button>
+    </div>
+    <div class="card">
+      <h3>Trailside Trailrunners: Run Club</h3>
+      <p><b>Date:</b> Thursday<br><b>Location:</b> 245 SE Paradise St</p>
+      <button class="btn" aria-label="Add Trailside Trailrunners to your calendar">Add to Calendar</button>
+    </div>
+    <div class="card">
+      <h3>Game Night!</h3>
+      <p><b>Date:</b> weekly on Friday<br><b>Location:</b> 250 E Main St</p>
+      <button class="btn" aria-label="Add Game Night to your calendar">Add to Calendar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Study Spaces Section -->
+<div class="container" id="spaces">
+  <div class="section-title">Where To Study?</div>
+  <div class="grid">
+    <div class="card">
+      <h3>Pups and Cups</h3>
+      <img src="images/pups.png" alt="Pups and Cups Cafe interior" class="card-img">
+      
+    </div>
+    <div class="card">
+      <h3>Proposed Club Collaboration Space</h3>
+      <img src="images/logo.png" alt="Club Collaboration Space logo" class="card-img">
+      
+    </div>
+    <div class="card">
+      <h3>Neill's Coffee & Ice Cream</h3>
+      <img src="images/neil.png" alt="Neill's Coffee & Ice Cream interior" class="card-img">
+      
+    </div>
+    <div class="card">
+      <h3>Roost Coffee & Market</h3>
+      <img src="images/roost.jpg" alt="Roost Coffee & Market interior" class="card-img">
+     
+    </div>
+  </div>
+</div>
+
+<!-- Map Section -->
+<div class="container" id="map-section">
+  <div class="section-title">Event and Study Space Locations</div>
+  <div id="map" style="height:400px;border-radius:20px;"></div>
+</div>
+
+<!-- Bus Schedule Section -->
+<div class="container" id="bus-schedule">
+  <a href="https://www.pullman-wa.gov/services/transit/routes___schedules.php" 
+     target="_blank" 
+     aria-label="Open Pullman bus schedule and routes">
+    <img src="Images/bus.png" alt="WSU Downtown bus schedule and routes" class="bus-icon">
+  </a>
+</div>
+
+<!-- Reservation Form -->
+<div class="container" id="reserve">
+  <div class="section-title">Reserve Student Collaboration Zone</div>
+  <div class="card">
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Your Name">
+
+    <label for="club">Club/Organization Name</label>
+    <input type="text" id="club" placeholder="Club/Organization Name">
+
+    <label for="room">Room</label>
+    <select id="room">
+      <option>Quiet Study Room</option>
+      <option>Collaboration Room</option>
+      <option>Event Hall</option>
+    </select>
+
+    <label for="date">Date</label>
+    <input type="date" id="date">
+
+    <button class="btn" style="margin-top:15px" aria-label="Submit reservation">Submit Reservation</button>
+  </div>
+</div>
+
+<!-- Social Media Section -->
+<div class="container" id="social-media">
+  <a href="https://www.instagram.com/yourusername" target="_blank" aria-label="Open WSU Instagram page">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="WSU Instagram" class="social-icon">
+  </a>
+  <a href="https://www.facebook.com/yourusername" target="_blank" aria-label="Open WSU Facebook page">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="WSU Facebook" class="social-icon">
+  </a>
+  <!-- City Website -->
+<a href="https://www.downtownpullman.org/" target="_blank" aria-label="Visit City of Pullman website">
+  <img src="Images/pullman.jpg" alt="City of Pullman website" class="social-icon">
+</a>
+</div>
+
+<footer>Downtown Pullman Student Engagement</footer>
+
+<script>
+  // Initialize map
+  var map = L.map('map').setView([46.7304, -117.1792], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  // Blue markers for events
+  L.marker([46.7310, -117.178800]).addTo(map).bindPopup("<b>Pullman Market on Main</b><br>300 E Main St");
+  L.marker([46.731180, -117.177860]).addTo(map).bindPopup("<b>Paradise Creek Brewery</b><br>245 SE Paradise St");
+  L.marker([46.731400, -117.179900]).addTo(map).bindPopup("<b>Downtown Main Street</b><br>ArtWalk / Music on Main Area");
+  L.marker([46.731800, -117.178200]).addTo(map).bindPopup("<b>Winter Market</b><br>Brelsford WSU Visitor Center");
+  L.marker([46.7299, -117.17933]).addTo(map).bindPopup("<b>Student Collaboration Zone</b><br>Brelsford WSU Visitor Center");
+
+  // Red markers for study spaces
+  var redIcon = L.icon({
+      iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+      shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41]
+  });
+
+  L.marker([46.731938, -117.179619], {icon: redIcon}).addTo(map).bindPopup("<b>Pups & Cups Cafe</b>");
+  L.marker([46.7292221, -117.1763341], {icon: redIcon}).addTo(map).bindPopup("<b>Roost Coffee & Market</b>");
+  L.marker([46.72982, -117.18101], {icon: redIcon}).addTo(map).bindPopup("<b>Neill’s Coffee & Ice Cream</b>");
+  L.marker([46.730723, -117.180389], {icon: redIcon}).addTo(map).bindPopup("<b>Neill’s Public Library</b>");
+</script>
+
+</body>
+</html>
